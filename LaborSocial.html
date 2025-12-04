@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labor Social - UP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>Universidad de Panamá</h1>
+        <p>Labor Social</p>
+
+        <div class="tabs">
+            <button id="btn-postulacion" class="tab active">Postulación</button>
+            <button id="btn-proyectos" class="tab">Proyectos</button>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR GENERAL -->
+    <main>
+
+        <!-- SECCIÓN POSTULACIÓN -->
+        <section id="seccion-postulacion" class="vista visible">
+
+            <div class="card">
+                <div class="icon-header">
+                    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="icono">
+                </div>
+
+                <h2>Postulación a Proyecto</h2>
+                <p class="subtitle">Completa tus datos para postularte</p>
+
+                <form class="form">
+
+                    <label>Nombre</label>
+                    <input type="text" placeholder="Ingresa tu nombre">
+
+                    <label>Apellido</label>
+                    <input type="text" placeholder="Ingresa tu apellido">
+
+                    <label>Cédula</label>
+                    <input type="text" placeholder="0-000-0000">
+
+                    <label>Facultad</label>
+                    <select>
+                        <option>Selecciona tu facultad</option>
+                        <option>Ciencias Naturales</option>
+                        <option>Informática Electrónica y Comunicación</option>
+                        <option>Derecho</option>
+                    </select>
+
+                    <label>Carrera</label>
+                    <input type="text" placeholder="Ingresa tu carrera">
+
+                    <label>Año que cursa</label>
+                    <select>
+                        <option>Selecciona el año</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                    </select>
+
+                    <button class="btn-enviar">Enviar Postulación</button>
+
+                </form>
+            </div>
+
+        </section>
+
+        <!-- SECCIÓN PROYECTOS -->
+        <section id="seccion-proyectos" class="vista">
+
+            <div class="card">
+
+                <div class="icon-project">
+                    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="">
+                </div>
+
+                <h2>Proyectos Disponibles</h2>
+                <p class="subtitle">Selecciona tu facultad</p>
+
+                <label>Filtrar por facultad</label>
+                <select id="select-facultad">
+                    <option>Selecciona una facultad</option>
+                    <option>Ciencias Naturales</option>
+                    <option>Informática Electrónica y Comunicación</option>
+                    <option>Derecho</option>
+                </select>
+            </div>
+
+            <!-- LISTADO DE PROYECTOS -->
+            <div id="proyectos-container" class="proyectos-list"></div>
+
+        </section>
+
+    </main>
+
+<script>
+    // Botones navegación
+    const btnPost = document.getElementById("btn-postulacion");
+    const btnProy = document.getElementById("btn-proyectos");
+    const post = document.getElementById("seccion-postulacion");
+    const proy = document.getElementById("seccion-proyectos");
+
+    btnPost.onclick = () => {
+        btnPost.classList.add("active");
+        btnProy.classList.remove("active");
+        post.classList.add("visible");
+        proy.classList.remove("visible");
+    };
+
+    btnProy.onclick = () => {
+        btnProy.classList.add("active");
+        btnPost.classList.remove("active");
+        proy.classList.add("visible");
+        post.classList.remove("visible");
+    };
+
+    // Datos ficticios de proyectos
+    const proyectos = {
+        "Ciencias Naturales": [
+            {
+                nombre: "Reforestación en Cerro Azul",
+                postulacion: "01/03/2025",
+                inicio: "15/03/2025",
+                fin: "30/04/2025",
+                coordinador: "Dra. Mariela Mendoza",
+                lugar: "Cerro Azul, Panamá Este"
+            },
+            {
+                nombre: "Monitoreo de Tortugas Marinas",
+                postulacion: "10/02/2025",
+                inicio: "01/03/2025",
+                fin: "20/05/2025",
+                coordinador: "Biólogo Carlos Ortega",
+                lugar: "Playa La Guaira, Colón"
+            }
+        ],
+
+        "Informática Electrónica y Comunicación": [
+            {
+                nombre: "Taller de Alfabetización Digital",
+                postulacion: "05/04/2025",
+                inicio: "20/04/2025",
+                fin: "30/06/2025",
+                coordinador: "Ing. Daniela Castillo",
+                lugar: "Biblioteca Nacional, Ancón"
+            },
+            {
+                nombre: "Reparación de Equipos en Comunidades",
+                postulacion: "15/03/2025",
+                inicio: "01/04/2025",
+                fin: "15/05/2025",
+                coordinador: "Ing. Rubén Villarreal",
+                lugar: "Santiago, Veraguas"
+            }
+        ],
+
+        "Derecho": [
+            {
+                nombre: "Asesoría Legal Comunitaria",
+                postulacion: "01/02/2025",
+                inicio: "10/02/2025",
+                fin: "30/03/2025",
+                coordinador: "Lic. José Quintero",
+                lugar: "Chilibre, Panamá Norte"
+            },
+            {
+                nombre: "Educación Legal en Escuelas",
+                postulacion: "10/03/2025",
+                inicio: "25/03/2025",
+                fin: "10/05/2025",
+                coordinador: "Lic. Marta González",
+                lugar: "Las Mañanitas, Panamá Este"
+            }
+        ]
+    };
+
+    const selectFacultad = document.getElementById("select-facultad");
+    const contenedor = document.getElementById("proyectos-container");
+
+    selectFacultad.onchange = () => {
+        const seleccion = selectFacultad.value;
+        contenedor.innerHTML = "";
+
+        if (!proyectos[seleccion]) return;
+
+        proyectos[seleccion].forEach(p => {
+            const card = `
+                <div class="card proyecto">
+                    <h3>${p.nombre}</h3>
+                    <p><strong>Postulación:</strong> ${p.postulacion}</p>
+                    <p><strong>Inicio:</strong> ${p.inicio}</p>
+                    <p><strong>Finalización:</strong> ${p.fin}</p>
+                    <p><strong>Coordinador:</strong> ${p.coordinador}</p>
+                    <p><strong>Lugar:</strong> ${p.lugar}</p>
+                </div>
+            `;
+            contenedor.innerHTML += card;
+        });
+    };
+</script>
+
+</body>
+</html>

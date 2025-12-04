@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f2f0;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 25px 10px;
+    background: linear-gradient(180deg, #027b3a, #02a045);
+    color: white;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+}
+
+.header h1 {
+    font-size: 18px;
+}
+
+.header p {
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+}
+
+.tab {
+    width: 48%;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #f6c229;
+    color: black;
+    transition: 0.2s;
+}
+
+.tab.active {
+    background: #00a84a;
+    color: white;
+}
+
+/* GENERAL */
+main {
+    padding: 15px;
+}
+
+.vista {
+    display: none;
+}
+
+.vista.visible {
+    display: block;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+.icon-header,
+.icon-project {
+    width: 60px;
+    height: 60px;
+    margin: auto;
+    border-radius: 50%;
+    background: #e8ffe8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-header img,
+.icon-project img {
+    width: 35px;
+    opacity: .9;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: gray;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 14px;
+    margin-top: 8px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #dceade;
+    background: #f6fff6;
+    font-size: 14px;
+}
+
+/* BOTÓN */
+.btn-enviar {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00963a;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* PROYECTOS LISTA */
+.proyectos-list {
+    margin-top: 10px;
+}
+
+.proyecto h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: #027b3a;
+}
+
+.proyecto p {
+    font-size: 14px;
+    margin: 4px 0;
+}
